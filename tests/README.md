@@ -1,5 +1,28 @@
 # XFOIL validation
 
+## Independent NACA 0012 screen
+
+Run from the XFOIL root with a new output directory.
+
+~~~powershell
+python scripts/compare_naca0012.py C:/path/to/xfoil.exe C:/scratch/naca0012
+~~~
+
+This runs the [TMR sharp airfoil](https://tmbwg.github.io/turbmodels/naca0012_val.html)
+at Mach 0.15 and Reynolds number six million. The coordinates use the original
+formula extended to 1.008930411365 and rescaled. Force transition at 0.001
+chord on both sides to approximate the turbulent case. Advance in one-degree
+steps. The [CFL3D Spalart-Allmaras results](https://tmbwg.github.io/turbmodels/naca0012_val_sa.html)
+use a different physical model. The pinned
+[coefficient file](https://tmbwg.github.io/turbmodels/NACA0012_validation/n0012clcd_cfl3d_sa.dat)
+is verified by SHA-256 after newline normalization. Only complete, finite
+0, 10 and 15 degree results count. Inspect report.json and polar.txt.
+
+Provisional screens of 0.10 absolute lift and 25% relative drag flag gross
+discrepancies after initial characterization. Absolute lift avoids division
+by zero. Drag is more sensitive to transition and separation. This comparison
+does not determine stall accuracy or modify official parity acceptance.
+
 The build script, parity harness, harness unit tests, and fixed official 6.996
 Windows reference belong to this repository. They run without a VDS checkout.
 The reference executable, DLLs, source archive, notices, and manifest were moved
